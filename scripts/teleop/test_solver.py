@@ -15,7 +15,7 @@ import pinocchio as pin
 class Solver():
     def __init__(
         self,
-        urdf_path: str = "./source/berkeley_humanoid_lite_assets/data/urdf/berkeley_humanoid_lite.urdf"
+        urdf_path: str = "./source/berkeley_humanoid_lite_assets/data/robots/berkeley_humanoid/berkeley_humanoid_lite/urdf/berkeley_humanoid_lite.urdf"
     ):
         # extract the directory of the urdf file to locate asset files
         urdf_package_path = os.path.dirname(urdf_path)
@@ -33,7 +33,7 @@ class Solver():
         self.viewer = self.visualizer.viewer
 
         # end effectors
-        self.end_effectors: list = ["arm_left_elbow_roll", "arm_right_elbow_roll"]
+        self.end_effectors: list = ["arm_left_hand_link", "arm_right_hand_link"]
         self.end_effector_ids = [self.robot.model.getFrameId(name) for name in self.end_effectors]
 
         # create visualization frames for the end effectors
